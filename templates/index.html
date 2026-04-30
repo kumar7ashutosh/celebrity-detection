@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Celebrity Detector</title>
+</head>
+
+<body>
+
+<h2>Upload Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="action" value="upload">
+  <input type="file" name="image" required>
+  <button type="submit">Detect</button>
+</form>
+
+{% if player_info %}
+  <h3>Result:</h3>
+
+  {% if result_img_data %}
+    <img src="data:image/jpeg;base64,{{ result_img_data }}" width="300">
+  {% endif %}
+
+  <pre>{{ player_info }}</pre>
+
+  <h3>Ask Question</h3>
+
+  <form method="POST">
+    <input type="hidden" name="action" value="ask">
+    <textarea name="player_info" hidden>{{ player_info }}</textarea>
+    <input type="hidden" name="result_img_data" value="{{ result_img_data }}">
+
+    <input name="question" placeholder="Ask something..." required>
+    <button type="submit">Ask</button>
+  </form>
+{% endif %}
+
+{% if answer %}
+  <h3>Answer:</h3>
+  <p>{{ answer }}</p>
+{% endif %}
+
+</body>
+</html>
